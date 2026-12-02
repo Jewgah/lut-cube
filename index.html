@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUT Cube - Jordan Perez</title>
+  <meta name="description" content="See what a color grade really does: every pixel of a picture as a dot in the RGB cube, moving as a .cube LUT is applied. Drop your own image and LUT.">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0c0d12; color: #eceef6; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+    canvas { display: block; }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .head { position: fixed; left: 24px; top: 20px; max-width: 420px; pointer-events: none; }
+    .head h1 { margin: 0 0 6px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+    .head p { margin: 0; opacity: .6; font-size: 13px; }
+    #status { position: fixed; right: 24px; top: 20px; max-width: 360px; text-align: right; color: #ffb38a; font-size: 13px; }
+    .panel { position: fixed; left: 24px; bottom: 20px; width: min(560px, calc(100vw - 48px)); display: grid; gap: 10px; background: #0c0d12cc; backdrop-filter: blur(6px); border: 1px solid #ffffff1c; border-radius: 16px; padding: 14px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row > label { font-size: 12px; opacity: .55; width: 46px; }
+    .pill { background: #ffffff10; border: 1px solid #ffffff26; border-radius: 999px; padding: 6px 13px; }
+    .pill[aria-pressed="true"] { background: #eceef6; color: #0c0d12; border-color: transparent; font-weight: 600; }
+    .pill:hover, .pill:focus-visible { outline: 2px solid #ffffff55; outline-offset: 1px; }
+    #amount { flex: 1; min-width: 120px; accent-color: #ffb347; }
+    #info { margin: 0; font-size: 12px; opacity: .55; }
+    .after { position: fixed; right: 24px; bottom: 20px; margin: 0; background: #0c0d12cc; border: 1px solid #ffffff1c; border-radius: 16px; padding: 10px; }
+    .after canvas { border-radius: 8px; max-width: 300px; height: auto; }
+    .after figcaption { font-size: 12px; opacity: .7; padding-top: 6px; font-variant-numeric: tabular-nums; }
+    body.drag::after { content: 'Drop an image or a .cube LUT'; position: fixed; inset: 12px; border: 2px dashed #ffffff66; border-radius: 18px; display: grid; place-items: center; font-size: 22px; background: #0c0d1299; }
+    @media (max-width: 900px) { .after { bottom: auto; top: 96px; } .after canvas { max-width: 150px; } }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h1>LUT Cube</h1>
+    <p>Every dot is one color of the picture, placed by its red, green and blue. Apply a look and watch where the colors go.</p>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="panel">
+    <div class="row"><label>Look</label><span class="row" id="looks"></span></div>
+    <div class="row">
+      <label>Show</label>
+      <button class="pill" data-view="image">Picture colors</button>
+      <button class="pill" data-view="lattice">The LUT itself</button>
+      <button class="pill" id="pick" style="margin-left:auto">Load image or .cube</button>
+    </div>
+    <div class="row">
+      <label for="amount">Grade</label>
+      <input id="amount" type="range" min="0" max="100" value="0">
+      <button class="pill" id="auto">Auto</button>
+    </div>
+    <p id="info"></p>
+  </div>
+  <figure class="after">
+    <canvas id="preview" width="300" height="200"></canvas>
+    <figcaption id="pct">Original</figcaption>
+  </figure>
+  <input id="files" type="file" accept="image/*,.cube" multiple hidden>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

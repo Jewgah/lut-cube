@@ -1,0 +1,17 @@
+{
+  "name": "lut-cube",
+  "version": "1.0.0",
+  "description": "See what a color grade does: an image's colors as a point cloud in the RGB cube, morphing as a .cube LUT is applied.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/Jewgah/lut-cube" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/selfcheck.mjs"
+  },
+  "dependencies": { "three": "^0.187.0" },
+  "devDependencies": { "vite": "^7.3.8" }
+}
